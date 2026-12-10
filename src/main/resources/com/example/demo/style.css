@@ -1,0 +1,179 @@
+/* Спільна палітра адресної книги та практичних робіт. */
+.root {
+    -paper: #ffffff;
+    -canvas: #f9f0ee;
+    -ink: #352326;
+    -muted: #735a5d;
+    -line: #e9d5d2;
+    -action: #982f3c;
+    -action-hover: #802330;
+    -action-focus: #651b28;
+    -accent-ink: #882936;
+    -selection: #f5d9dc;
+    -workspace: #fdf8f6;
+    -table-header: #f7e4e3;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 13px;
+    -fx-background-color: -paper;
+    -fx-base: -canvas;
+    -fx-control-inner-background: -paper;
+    -fx-accent: -accent-ink;
+    -fx-focus-color: -accent-ink;
+    -fx-faint-focus-color: #982f3c29;
+    -fx-text-base-color: -ink;
+}
+.label, .check-box, .radio-button { -fx-text-fill: -ink; }
+.hint { -fx-text-fill: -muted; }
+.dialog-title, .section-title, .card-title, .quiz-score {
+    -fx-font-weight: bold;
+    -fx-text-fill: -ink;
+}
+.dialog-title, .section-title { -fx-font-size: 27px; }
+.card-title { -fx-font-size: 21px; }
+.quiz-score { -fx-font-size: 16px; }
+
+.button {
+    -fx-background-color: -paper;
+    -fx-text-fill: -ink;
+    -fx-border-color: -line;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-padding: 7 12;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+.button:hover { -fx-background-color: -canvas; -fx-border-color: #c99597; }
+.button:focused { -fx-border-color: -accent-ink; }
+.button.primary-button {
+    -fx-background-color: -action;
+    -fx-border-color: -action;
+    -fx-text-fill: #ffffff;
+}
+.button.primary-button:hover, .button.primary-button:armed {
+    -fx-background-color: -action-hover;
+    -fx-border-color: -action-hover;
+}
+.button.primary-button:focused {
+    -fx-border-color: -action-focus;
+    -fx-border-width: 2;
+    -fx-padding: 6 11;
+}
+
+.text-field {
+    -fx-background-color: -paper;
+    -fx-background-radius: 6;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-text-fill: -ink;
+    -fx-prompt-text-fill: -muted;
+    -fx-highlight-fill: -accent-ink;
+    -fx-highlight-text-fill: white;
+    -fx-padding: 7 10;
+}
+.text-field:focused { -fx-border-color: -accent-ink; }
+.date-picker > .text-field { -fx-background-radius: 6 0 0 6; -fx-border-radius: 6 0 0 6; }
+.choice-box, .combo-box-base {
+    -fx-background-color: -canvas;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+    -fx-border-color: -line;
+}
+.choice-box:focused, .combo-box-base:focused { -fx-border-color: -accent-ink; }
+.context-menu .menu-item:focused { -fx-background-color: -accent-ink; }
+.slider .axis { -fx-tick-label-fill: -muted; }
+.slider > .track { -fx-background-color: -line; }
+.slider > .thumb { -fx-background-color: -accent-ink; }
+
+.contact-dialog { -fx-padding: 23; }
+.contact-dialog .text-area {
+    -fx-background-color: -paper;
+    -fx-background-radius: 6;
+    -fx-border-color: -line;
+    -fx-border-radius: 6;
+    -fx-prompt-text-fill: -muted;
+}
+.contact-dialog .text-area:focused { -fx-border-color: -accent-ink; }
+.contact-dialog .text-area .content { -fx-background-color: -paper; }
+.form-error { -fx-text-fill: #a63731; }
+
+.address-book { -fx-background-color: -workspace; }
+.book-heading { -fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: -accent-ink; }
+.address-book .table-view {
+    -fx-background-color: -paper;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7;
+    -fx-border-color: -line;
+    -fx-border-radius: 7;
+    -fx-padding: 1;
+    -fx-table-cell-border-color: -canvas;
+    -fx-fixed-cell-size: 29;
+}
+.address-book .table-view .column-header-background,
+.address-book .table-view .column-header,
+.address-book .table-view .filler {
+    -fx-background-color: -table-header;
+}
+.address-book .table-view .column-header .label {
+    -fx-alignment: center-left;
+    -fx-padding: 5 9;
+    -fx-font-weight: bold;
+}
+.address-book .table-row-cell { -fx-background: -paper; }
+.address-book .table-row-cell:odd { -fx-background: -workspace; }
+.address-book .table-row-cell:filled:selected { -fx-background: -selection; }
+.address-book .table-cell { -fx-text-fill: -ink; -fx-padding: 0 9; }
+.address-book .table-row-cell:filled:selected .table-cell { -fx-text-fill: -accent-ink; }
+
+.contact-panel {
+    -fx-padding: 13;
+    -fx-background-color: -paper;
+    -fx-background-radius: 8;
+    -fx-border-color: -line;
+    -fx-border-radius: 8;
+}
+.contact-panel-heading { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -accent-ink; }
+.contact-name { -fx-font-size: 19px; -fx-font-weight: bold; }
+.contact-initial {
+    -fx-min-width: 42;
+    -fx-min-height: 42;
+    -fx-max-width: 42;
+    -fx-max-height: 42;
+    -fx-alignment: center;
+    -fx-background-radius: 21;
+    -fx-background-color: -selection;
+    -fx-text-fill: -accent-ink;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+.contact-details, .contact-details > .viewport {
+    -fx-background-color: -paper;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.contact-field { -fx-padding: 5 8; -fx-background-color: -canvas; -fx-background-radius: 5; }
+.button.contact-delete { -fx-text-fill: #a63731; }
+
+.labs-layout .tab-header-background { -fx-background-color: -canvas; }
+.labs-layout .tab-header-area { -fx-padding: 10 12 0 12; }
+.labs-layout .tab {
+    -fx-background-color: -table-header;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6 6 0 0;
+    -fx-padding: 8 15;
+}
+.labs-layout .tab:selected { -fx-background-color: -action; }
+.labs-layout .tab .tab-label { -fx-text-fill: -ink; -fx-font-weight: bold; }
+.labs-layout .tab:selected .tab-label { -fx-text-fill: #fbfcfb; }
+.labs-layout .tab:selected .focus-indicator { -fx-border-color: #fbfcfb; -fx-border-insets: 2; }
+.quiz-scroll, .quiz-scroll > .viewport, .lab-page { -fx-background-color: -paper; }
+.quiz-scroll { -fx-background-insets: 0; -fx-padding: 0; }
+.quiz-card, .settings-panel {
+    -fx-background-color: -canvas;
+    -fx-background-radius: 8;
+    -fx-border-color: -action -line -line -line;
+    -fx-border-width: 3 1 1 1;
+    -fx-border-radius: 8;
+    -fx-padding: 14;
+}
+.media-frame { -fx-background-color: -ink; -fx-background-radius: 7; }
+.media-placeholder { -fx-text-fill: #fbfcfb; }

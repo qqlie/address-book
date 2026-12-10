@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.HelloController"
+      stylesheets="@style.css" styleClass="address-book"
+      minWidth="700" minHeight="370" spacing="14">
+    <padding><Insets top="20" right="20" bottom="18" left="20"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <ImageView fitWidth="35" fitHeight="35" preserveRatio="true">
+            <image><Image url="@Image/notebook-logo.png"/></image>
+        </ImageView>
+        <Label text="Адресна книга" styleClass="book-heading"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnAdd" text="+  Додати контакт" styleClass="primary-button"
+                onAction="#openWindow"/>
+    </HBox>
+
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <VBox spacing="10" minWidth="360" HBox.hgrow="ALWAYS">
+            <HBox spacing="8">
+                <TextField fx:id="searchField" promptText="Ім’я, телефон або email"
+                           accessibleText="Пошук контактів" onAction="#onSearch" minWidth="130"
+                           HBox.hgrow="ALWAYS"/>
+                <Button text="Пошук" onAction="#onSearch"/>
+                <Button text="Очистити" onAction="#onClearSearch"/>
+            </HBox>
+            <TableView fx:id="contactsTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="pipColumn" prefWidth="180" text="ПІП"/>
+                    <TableColumn fx:id="phoneColumn" prefWidth="150" text="Телефон"/>
+                </columns>
+                <columnResizePolicy><TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/></columnResizePolicy>
+                <placeholder>
+                    <Label fx:id="emptyListLabel" text="Контактів поки немає" wrapText="true"
+                           textAlignment="CENTER" styleClass="hint"/>
+                </placeholder>
+                <contextMenu>
+                    <ContextMenu>
+                        <items>
+                            <MenuItem fx:id="viewContactItem" text="Переглянути контакт" onAction="#onViewContact"/>
+                            <MenuItem fx:id="copyPhoneItem" text="Копіювати номер" onAction="#onCopyPhone"/>
+                        </items>
+                    </ContextMenu>
+                </contextMenu>
+            </TableView>
+        </VBox>
+
+        <VBox minWidth="262" prefWidth="310" maxWidth="330" spacing="12" styleClass="contact-panel">
+            <Label text="Картка контакту" styleClass="contact-panel-heading"/>
+            <StackPane VBox.vgrow="ALWAYS">
+                <Label fx:id="contactPlaceholder" text="Вибери контакт у таблиці"
+                       wrapText="true" textAlignment="CENTER" styleClass="hint"/>
+                <ScrollPane fx:id="contactDetails" fitToWidth="true" hbarPolicy="NEVER"
+                            visible="false" managed="false" styleClass="contact-details">
+                    <content>
+                        <VBox spacing="8">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label fx:id="contactInitial" styleClass="contact-initial"/>
+                                <Label fx:id="detailName" minWidth="0" wrapText="true" styleClass="contact-name"
+                                       HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <VBox spacing="3" styleClass="contact-field">
+                                <Label text="Телефон" styleClass="hint"/>
+                                <Label fx:id="detailPhone" wrapText="true"/>
+                            </VBox>
+                            <VBox spacing="3" styleClass="contact-field">
+                                <Label text="Email" styleClass="hint"/>
+                                <Label fx:id="detailEmail" wrapText="true"/>
+                            </VBox>
+                            <VBox spacing="3" styleClass="contact-field">
+                                <Label text="Адреса" styleClass="hint"/>
+                                <Label fx:id="detailAddress" wrapText="true"/>
+                            </VBox>
+                            <VBox spacing="3" styleClass="contact-field">
+                                <Label text="Примітки" styleClass="hint"/>
+                                <Label fx:id="detailNotes" wrapText="true"/>
+                            </VBox>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </StackPane>
+            <HBox fx:id="contactActions" spacing="8" visible="false" managed="false">
+                <Button fx:id="btnEdit" text="Редагувати" onAction="#openWindow" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnDelete" text="Видалити" styleClass="contact-delete" onAction="#openWindow"
+                        maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label fx:id="countLabel" text="Кількість записів: 0" styleClass="hint"/>
+        <Label fx:id="statusLabel" styleClass="hint"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnOtherLabs" text="Other Labs" onAction="#openWindow"/>
+    </HBox>
+</VBox>

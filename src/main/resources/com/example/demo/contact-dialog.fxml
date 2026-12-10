@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.ContactController" stylesheets="@style.css"
+      styleClass="contact-dialog" prefWidth="440" spacing="11">
+    <Label fx:id="titleLabel" text="Новий контакт" styleClass="section-title" wrapText="true"/>
+    <VBox spacing="6">
+        <Label text="Ім’я"/>
+        <TextField fx:id="nameField" accessibleText="Ім’я контакту" promptText="Наприклад, Іван Петренко" onAction="#onSave"/>
+    </VBox>
+    <VBox spacing="6">
+        <Label text="Телефон"/>
+        <TextField fx:id="phoneField" accessibleText="Телефон контакту" promptText="+380…" onAction="#onSave"/>
+    </VBox>
+    <VBox spacing="6">
+        <Label text="Email"/>
+        <TextField fx:id="emailField" accessibleText="Email контакту" promptText="Необов’язково"/>
+    </VBox>
+    <VBox spacing="6">
+        <Label text="Адреса"/>
+        <TextField fx:id="addressField" accessibleText="Адреса контакту" promptText="Необов’язково"/>
+    </VBox>
+    <VBox spacing="6">
+        <Label text="Примітки"/>
+        <TextArea fx:id="notesField" accessibleText="Примітки до контакту" promptText="Необов’язково"
+                  wrapText="true" prefRowCount="3"/>
+    </VBox>
+    <Label fx:id="errorLabel" styleClass="form-error" wrapText="true" visible="false" managed="false"/>
+    <HBox alignment="CENTER_RIGHT" spacing="8">
+        <Button fx:id="cancelButton" text="Скасувати" cancelButton="true" onAction="#onCancel"/>
+        <Button fx:id="saveButton" text="Зберегти" defaultButton="true" styleClass="primary-button" onAction="#onSave"/>
+    </HBox>
+</VBox>

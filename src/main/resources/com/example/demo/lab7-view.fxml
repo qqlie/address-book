@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.MediaView?>
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.Lab7Controller" spacing="12" styleClass="lab-page">
+    <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+    <Label text="Практична робота №7" styleClass="section-title"/>
+    <HBox spacing="25" alignment="TOP_LEFT" styleClass="settings-panel">
+        <VBox spacing="7">
+            <Label text="DatePicker — оберіть дату"/>
+            <DatePicker fx:id="datePicker" editable="false" onAction="#onDateChanged"/>
+            <Label fx:id="dateLabel" text="Дату не вибрано"/>
+        </VBox>
+        <VBox spacing="7">
+            <Label text="ColorPicker — колір тексту"/>
+            <ColorPicker fx:id="colorPicker" onAction="#onColorChanged"/>
+            <Label fx:id="colorLabel"/>
+        </VBox>
+        <VBox spacing="7" HBox.hgrow="ALWAYS">
+            <Label text="Slider — розмір тексту"/>
+            <Slider fx:id="sizeSlider" min="14" max="40" value="24"
+                    showTickLabels="true" majorTickUnit="13" blockIncrement="1"/>
+            <Label fx:id="sizeLabel"/>
+        </VBox>
+    </HBox>
+    <Label fx:id="previewLabel" text="Приклад оформлення тексту" minHeight="55" wrapText="true"/>
+    <Separator/>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button fx:id="btnOpenMedia" styleClass="primary-button" text="Відкрити медіафайл…" onAction="#onOpenFile"/>
+        <Label fx:id="fileLabel" text="Файл не вибрано" wrapText="true" HBox.hgrow="ALWAYS"/>
+    </HBox>
+    <Label text="Відео MP4 (H.264/AAC) або аудіо MP3, WAV, AIFF." styleClass="hint"/>
+    <StackPane fx:id="mediaPane" minHeight="160" prefHeight="260"
+               styleClass="media-frame" VBox.vgrow="ALWAYS">
+        <MediaView fx:id="mediaView" preserveRatio="true"/>
+        <Label fx:id="mediaPlaceholder" text="Відкрийте файл, потім натисніть «Відтворити»"
+               styleClass="media-placeholder" mouseTransparent="true"/>
+    </StackPane>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button fx:id="playButton" text="Відтворити" onAction="#onPlay" disable="true"/>
+        <Button fx:id="pauseButton" text="Пауза" onAction="#onPause" disable="true"/>
+        <Button fx:id="stopButton" text="Стоп" onAction="#onStop" disable="true"/>
+        <Label text="Гучність"/>
+        <Slider fx:id="volumeSlider" min="0" max="100" value="30" prefWidth="140"/>
+        <Label fx:id="volumeLabel" text="30%"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="timeLabel" text="00:00 / 00:00"/>
+    </HBox>
+    <Label fx:id="mediaStatus" text="Медіаплеєр готовий до вибору файлу." wrapText="true"/>
+</VBox>

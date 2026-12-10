@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.example.demo.OtherLabsController" stylesheets="@style.css" styleClass="labs-layout"
+         prefWidth="1080" prefHeight="660" tabClosingPolicy="UNAVAILABLE">
+    <tabs>
+        <Tab text="№6 — Тест і меню">
+            <ScrollPane fitToWidth="true" styleClass="quiz-scroll">
+                <content><fx:include source="lab6-view.fxml"/></content>
+            </ScrollPane>
+        </Tab>
+        <Tab fx:id="mediaTab" text="№7 — Дата, колір і медіа">
+            <fx:include fx:id="lab7" source="lab7-view.fxml"/>
+        </Tab>
+    </tabs>
+</TabPane>

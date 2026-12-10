@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.LabController"
+      styleClass="lab-page"
+      prefWidth="1040"
+      prefHeight="440"
+      spacing="25">
+
+    <padding>
+        <Insets top="25" right="25" bottom="25" left="25"/>
+    </padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="radioGroup"/>
+    </fx:define>
+
+    <HBox spacing="16">
+
+        <!-- Перший блок -->
+        <VBox spacing="12" prefWidth="230" minWidth="0" HBox.hgrow="ALWAYS" styleClass="quiz-card">
+            <Label text="CheckBox"
+                   styleClass="card-title"/>
+
+            <Label text="Властивості людино-машинного інтерфейсу:"
+                   wrapText="true" minHeight="70"/>
+
+            <CheckBox fx:id="checkConsistency" text="Погодженість"/>
+            <CheckBox fx:id="checkFriendly" text="Дружність"/>
+            <CheckBox fx:id="checkFlexible" text="Гнучкість"/>
+            <CheckBox fx:id="checkComplex" text="Складність"/>
+
+            <Button fx:id="btnCheck1" text="Відповідь" onAction="#onCheck1"/>
+            <Label fx:id="result1" wrapText="true"/>
+        </VBox>
+
+        <!-- Другий блок -->
+        <VBox spacing="12" prefWidth="230" minWidth="0" HBox.hgrow="ALWAYS" styleClass="quiz-card">
+            <Label text="ChoiceBox"
+                   styleClass="card-title"/>
+
+            <Label text="Файл FXML відповідає за логіку програми."
+                   wrapText="true" minHeight="70"/>
+
+            <ChoiceBox fx:id="choiceAnswer" prefWidth="180">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Правильно"/>
+                        <String fx:value="Неправильно"/>
+                    </FXCollections>
+                </items>
+            </ChoiceBox>
+
+            <Button fx:id="btnCheck2" text="Відповідь" onAction="#onCheck2"/>
+            <Label fx:id="result2" wrapText="true"/>
+        </VBox>
+
+        <!-- Третій блок -->
+        <VBox spacing="12" prefWidth="230" minWidth="0" HBox.hgrow="ALWAYS" styleClass="quiz-card">
+            <Label text="ComboBox"
+                   styleClass="card-title"/>
+
+            <Label text="Який компонент відображає дані у вигляді таблиці?"
+                   wrapText="true" minHeight="70"/>
+
+            <ComboBox fx:id="comboAnswer" prefWidth="180">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Button"/>
+                        <String fx:value="TableView"/>
+                        <String fx:value="Label"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Button fx:id="btnCheck3" text="Відповідь" onAction="#onCheck3"/>
+            <Label fx:id="result3" wrapText="true"/>
+        </VBox>
+
+        <!-- Четвертий блок -->
+        <VBox spacing="12" prefWidth="230" minWidth="0" HBox.hgrow="ALWAYS" styleClass="quiz-card">
+            <Label text="RadioButton"
+                   styleClass="card-title"/>
+
+            <Label text="У якому розділі Scene Builder можна змінити текст компонента?"
+                   wrapText="true" minHeight="70"/>
+
+            <RadioButton fx:id="radioProperties"
+                         text="Properties"
+                         toggleGroup="$radioGroup"/>
+
+            <RadioButton fx:id="radioLayout"
+                         text="Layout"
+                         toggleGroup="$radioGroup"/>
+
+            <RadioButton fx:id="radioCode"
+                         text="Code"
+                         toggleGroup="$radioGroup"/>
+
+            <RadioButton fx:id="radioControls"
+                         text="Controls"
+                         toggleGroup="$radioGroup"/>
+
+            <Button fx:id="btnCheck4" text="Відповідь" onAction="#onCheck4"/>
+            <Label fx:id="result4" wrapText="true"/>
+        </VBox>
+
+    </HBox>
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button fx:id="btnCheckAll" styleClass="primary-button" text="Перевірити всі" onAction="#onCheckAll"/>
+        <Button fx:id="btnClearQuiz" text="Очистити" onAction="#onClear"/>
+    </HBox>
+    <Label fx:id="totalLabel" wrapText="true"
+           text="Правильних відповідей: 0 із 4"
+           styleClass="quiz-score"/>
+    <Label text="Контекстне меню: натисніть правою кнопкою на кількість відповідей." wrapText="true" styleClass="hint"/>
+
+</VBox>
